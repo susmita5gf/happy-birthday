@@ -45,10 +45,7 @@ function scrollToLatestWishLine() {
     }
 
     const latestWishLine = wishLines[visibleWishLineCount - 1];
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth";
-    latestWishLine.scrollIntoView({ behavior: behavior, block: "nearest" });
+    latestWishLine.scrollIntoView({ behavior: "auto", block: "nearest" });
 }
 
 function revealAllWishLines() {

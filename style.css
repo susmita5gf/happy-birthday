@@ -422,18 +422,11 @@ body {
 .js .wish-lines p {
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity .15s ease, transform .15s ease;
 }
 
 .js .wish-lines p.is-visible {
     opacity: 1;
     transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .js .wish-lines p {
-        transition: none;
-    }
 }
 
 /* MOBILE */

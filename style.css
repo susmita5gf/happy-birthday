@@ -435,22 +435,6 @@ body {
     }
 }
 
-.final-message {
-    margin: 25px 0;
-    color: #ffd0e9;
-}
-
-.final-message span {
-    font-family: 'Great Vibes', cursive;
-    font-size: 28px;
-}
-
-.final-message h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    margin-top: 10px;
-}
-
 /* MOBILE */
 
 @media (max-width: 600px) {
@@ -572,9 +556,6 @@ body {
         line-height: 1.8;
     }
 
-    .final-message h2 {
-        font-size: 18px;
-    }
 }
 
 /* Small Mobile */

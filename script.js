@@ -3,28 +3,24 @@ const surpriseBtn = document.getElementById("surpriseBtn");
 const music = document.getElementById("birthdayMusic");
 const stars = document.getElementById("stars");
 const wishLines = Array.from(document.querySelectorAll(".wish-lines p"));
+const wishLineStartTimes = [
+    0, 10, 20, 30, 40, 50, 60, 70, 80, 90,
+    100, 110, 120, 130, 140, 150, 160, 170, 180, 190
+];
 let visibleWishLineCount = 0;
 let playbackSyncTimer;
 document.documentElement.classList.add("js");
 
 function revealWishLinesForPlayback() {
-    const duration = music.duration;
-    if (wishLines.length === 0) {
+    const currentTime = music.currentTime;
+    if (!Number.isFinite(currentTime)) {
         return;
     }
 
-    if (!Number.isFinite(duration) || duration <= 0) {
-        revealAllWishLines();
-        return;
-    }
-
-    const lineDuration = duration / wishLines.length;
-    const targetCount = Math.min(
-        wishLines.length,
-        Math.floor(music.currentTime / lineDuration) + 1
-    );
-
-    while (visibleWishLineCount < targetCount) {
+    while (
+        visibleWishLineCount < wishLines.length &&
+        currentTime >= wishLineStartTimes[visibleWishLineCount]
+    ) {
         revealNextWishLine();
     }
 }
@@ -48,7 +44,7 @@ function revealAllWishLines() {
 function syncWishLinesWithPlayback() {
     revealWishLinesForPlayback();
     clearInterval(playbackSyncTimer);
-    if (visibleWishLineCount < wishLines.length && Number.isFinite(music.duration)) {
+    if (visibleWishLineCount < wishLines.length) {
         playbackSyncTimer = setInterval(revealWishLinesForPlayback, 250);
     }
 }

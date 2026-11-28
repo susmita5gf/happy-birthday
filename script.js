@@ -4,80 +4,12 @@ const music = document.getElementById("birthdayMusic");
 const stars = document.getElementById("stars");
 const wishLines = Array.from(document.querySelectorAll(".wish-lines p"));
 const songDurationSeconds = 110;
-const wishLineIntervalSeconds = 4.5;
-const wishLineStartTimes = wishLines.map(
-    function (_, index) {
-        return index * wishLineIntervalSeconds;
-    }
-);
-let visibleWishLineCount = 0;
-let playbackSyncTimer;
 document.documentElement.classList.add("js");
 
-function revealWishLinesForPlayback() {
-    const currentTime = music.currentTime;
-    if (!Number.isFinite(currentTime)) {
-        return;
-    }
-
-    while (
-        visibleWishLineCount < wishLines.length &&
-        currentTime >= wishLineStartTimes[visibleWishLineCount]
-    ) {
-        revealNextWishLine();
-    }
-}
-
-function revealNextWishLine(shouldScroll) {
-    if (visibleWishLineCount >= wishLines.length) {
-        return;
-    }
-
-    wishLines[visibleWishLineCount].classList.add("is-visible");
-    visibleWishLineCount++;
-    if (shouldScroll !== false) {
-        scrollToLatestWishLine();
-    }
-}
-
-function scrollToLatestWishLine() {
-    if (!pages.classList.contains("next") || visibleWishLineCount === 0) {
-        return;
-    }
-
-    const latestWishLine = wishLines[visibleWishLineCount - 1];
-    latestWishLine.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function revealAllWishLines() {
-    clearInterval(playbackSyncTimer);
-    while (visibleWishLineCount < wishLines.length) {
-        revealNextWishLine(false);
-    }
-    scrollToLatestWishLine();
-}
-
-function syncWishLinesWithPlayback() {
-    revealWishLinesForPlayback();
-    clearInterval(playbackSyncTimer);
-    if (visibleWishLineCount < wishLines.length) {
-        playbackSyncTimer = setInterval(revealWishLinesForPlayback, 250);
-    }
-}
-
-music.addEventListener("playing", syncWishLinesWithPlayback);
 music.addEventListener("timeupdate", function () {
     if (music.currentTime >= songDurationSeconds) {
         music.pause();
-        revealAllWishLines();
-        return;
     }
-    revealWishLinesForPlayback();
-});
-music.addEventListener("ended", revealAllWishLines);
-music.addEventListener("error", revealAllWishLines);
-music.addEventListener("pause", function () {
-    clearInterval(playbackSyncTimer);
 });
 
 for (let i = 0; i < 100; i++) {
@@ -91,20 +23,15 @@ for (let i = 0; i < 100; i++) {
 
 surpriseBtn.addEventListener("click", function () {
     const playPromise = music.play();
-    revealNextWishLine();
-    syncWishLinesWithPlayback();
-    pages.addEventListener("transitionend", scrollToLatestWishLine, { once: true });
+    wishLines.forEach(function (line) {
+        line.classList.add("is-visible");
+    });
     pages.classList.add("next");
 
     if (playPromise !== undefined) {
-        playPromise
-            .then(syncWishLinesWithPlayback)
-            .catch(function (error) {
-                console.error("Music could not start:", error);
-                revealAllWishLines();
-            });
-    } else {
-        syncWishLinesWithPlayback();
+        playPromise.catch(function (error) {
+            console.error("Music could not start:", error);
+        });
     }
 });
 

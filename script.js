@@ -25,20 +25,36 @@ function revealWishLinesForPlayback() {
     }
 }
 
-function revealNextWishLine() {
+function revealNextWishLine(shouldScroll) {
     if (visibleWishLineCount >= wishLines.length) {
         return;
     }
 
     wishLines[visibleWishLineCount].classList.add("is-visible");
     visibleWishLineCount++;
+    if (shouldScroll !== false) {
+        scrollToLatestWishLine();
+    }
+}
+
+function scrollToLatestWishLine() {
+    if (!pages.classList.contains("next") || visibleWishLineCount === 0) {
+        return;
+    }
+
+    const latestWishLine = wishLines[visibleWishLineCount - 1];
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+    latestWishLine.scrollIntoView({ behavior: behavior, block: "nearest" });
 }
 
 function revealAllWishLines() {
     clearInterval(playbackSyncTimer);
     while (visibleWishLineCount < wishLines.length) {
-        revealNextWishLine();
+        revealNextWishLine(false);
     }
+    scrollToLatestWishLine();
 }
 
 function syncWishLinesWithPlayback() {
@@ -77,6 +93,7 @@ surpriseBtn.addEventListener("click", function () {
     } else {
         revealWishLinesForPlayback();
     }
+    pages.addEventListener("transitionend", scrollToLatestWishLine, { once: true });
     pages.classList.add("next");
 });
 

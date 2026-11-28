@@ -27,7 +27,8 @@ body {
     display: flex;
     width: 200vw;
     height: 100vh;
-    transition: transform 1.4s cubic-bezier(.77, 0, .18, 1);
+    height: 100dvh;
+    transition: transform .25s cubic-bezier(.77, 0, .18, 1);
 }
 
 .pages.next {
@@ -358,7 +359,7 @@ body {
     box-shadow: 0 15px 70px #00000030;
     position: relative;
     z-index: 2;
-    animation: letterAppear 1.5s ease;
+    animation: letterAppear .25s ease;
     flex-shrink: 0;
     margin-block: auto;
 }
@@ -421,7 +422,7 @@ body {
 .js .wish-lines p {
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity .6s ease, transform .6s ease;
+    transition: opacity .15s ease, transform .15s ease;
 }
 
 .js .wish-lines p.is-visible {

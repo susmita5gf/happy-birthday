@@ -3,10 +3,12 @@ const surpriseBtn = document.getElementById("surpriseBtn");
 const music = document.getElementById("birthdayMusic");
 const stars = document.getElementById("stars");
 const wishLines = Array.from(document.querySelectorAll(".wish-lines p"));
-const wishLineStartTimes = [
-    0, 10, 20, 30, 40, 50, 60, 70, 80, 90,
-    100, 110, 120, 130, 140, 150, 160, 170, 180, 190
-];
+const songDurationSeconds = 110;
+const wishLineStartTimes = wishLines.map(
+    function (_, index) {
+        return index * songDurationSeconds / wishLines.length;
+    }
+);
 let visibleWishLineCount = 0;
 let playbackSyncTimer;
 document.documentElement.classList.add("js");
@@ -66,7 +68,14 @@ function syncWishLinesWithPlayback() {
 }
 
 music.addEventListener("playing", syncWishLinesWithPlayback);
-music.addEventListener("timeupdate", revealWishLinesForPlayback);
+music.addEventListener("timeupdate", function () {
+    if (music.currentTime >= songDurationSeconds) {
+        music.pause();
+        revealAllWishLines();
+        return;
+    }
+    revealWishLinesForPlayback();
+});
 music.addEventListener("ended", revealAllWishLines);
 music.addEventListener("error", revealAllWishLines);
 music.addEventListener("pause", function () {
@@ -86,16 +95,19 @@ surpriseBtn.addEventListener("click", function () {
     const playPromise = music.play();
     revealNextWishLine();
     syncWishLinesWithPlayback();
-    if (playPromise !== undefined) {
-        playPromise.catch(function (error) {
-            console.error("Music could not start:", error);
-            revealAllWishLines();
-        });
-    } else {
-        revealWishLinesForPlayback();
-    }
     pages.addEventListener("transitionend", scrollToLatestWishLine, { once: true });
     pages.classList.add("next");
+
+    if (playPromise !== undefined) {
+        playPromise
+            .then(syncWishLinesWithPlayback)
+            .catch(function (error) {
+                console.error("Music could not start:", error);
+                revealAllWishLines();
+            });
+    } else {
+        syncWishLinesWithPlayback();
+    }
 });
 
 function createHeart() {

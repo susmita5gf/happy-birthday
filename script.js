@@ -85,6 +85,7 @@ for (let i = 0; i < 100; i++) {
 surpriseBtn.addEventListener("click", function () {
     const playPromise = music.play();
     revealNextWishLine();
+    syncWishLinesWithPlayback();
     if (playPromise !== undefined) {
         playPromise.catch(function (error) {
             console.error("Music could not start:", error);

@@ -1,3 +1,5 @@
 {
-    "workbench.externalBrowser": "chrome"
+    "workbench.externalBrowser": "chrome",
+    "livePreview.openPreviewTarget": "External Browser",
+    "livePreview.customExternalBrowser": "Chrome"
 }

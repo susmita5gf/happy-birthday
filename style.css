@@ -28,7 +28,7 @@ body {
     width: 200vw;
     height: 100vh;
     height: 100dvh;
-    transition: transform .25s cubic-bezier(.77, 0, .18, 1);
+    transition: transform .65s cubic-bezier(.77, 0, .18, 1);
 }
 
 .pages.next {

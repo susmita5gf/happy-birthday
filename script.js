@@ -4,9 +4,10 @@ const music = document.getElementById("birthdayMusic");
 const stars = document.getElementById("stars");
 const wishLines = Array.from(document.querySelectorAll(".wish-lines p"));
 const songDurationSeconds = 110;
+const wishLineIntervalSeconds = 4.5;
 const wishLineStartTimes = wishLines.map(
     function (_, index) {
-        return index * songDurationSeconds / wishLines.length;
+        return index * wishLineIntervalSeconds;
     }
 );
 let visibleWishLineCount = 0;

@@ -2,5 +2,6 @@
     "workbench.externalBrowser": "chrome",
     "livePreview.openPreviewTarget": "External Browser",
     "livePreview.customExternalBrowser": "Chrome",
-    "workbench.browser.dataStorage": "global"
+    "workbench.browser.dataStorage": "global",
+    "workbench.browser.newTabPlacement": "window"
 }

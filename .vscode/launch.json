@@ -1,0 +1,95 @@
+
+{
+    "editor.defaultFormatter": "vscode.html-language-features",
+    "editor.fontSize": 20,
+    "editor.formatOnPaste": true,
+    "debug.autoExpandLazyVariables": "on",
+    "workbench.editor.empty.hint": "hidden",
+    "[css]": {
+        "editor.defaultFormatter": "vscode.css-language-features"
+    },
+    "claudeCode.preferredLocation": "panel",
+    "git.autofetch": "all",
+    "git.enableSmartCommit": true,
+    "workbench.browser.searchEngine": "google",
+    "chat.agentHost.remoteConnections": "devTunnel",
+    "gitlens.graph.details.location": "auto",
+    "liveServer.settings.donotShowInfoMsg": true,
+    "liveServer.settings.CustomBrowser": "chrome",
+    "liveServer.settings.NoBrowser": false,
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        },
+        "Command Prompt": {
+            "path": [
+                "${env:windir}\\Sysnative\\cmd.exe",
+                "${env:windir}\\System32\\cmd.exe"
+            ],
+            "args": [],
+            "icon": "terminal-cmd"
+        },
+        "Git Bash": {
+            "path": "C:\\Program Files\\Git\\bin\\bash.exe",
+            "args": [
+                "--login",
+                "-i"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "html": true
+    },
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "diffEditor.hideUnchangedRegions.enabled": true,
+    "workbench.editor.autoLockGroups": {
+        "imagePreview.previewEditor": true,
+        "vscode.videoPreview": true,
+        "vscode.audioPreview": true,
+        "notebookOutputEditor": true,
+        "workbench.editor.chatDebug": true
+    },
+    "window.openFoldersInNewWindow": "on",
+    "chat.restoreLastPanelSession": true,
+    "task.allowAutomaticTasks": "on",
+    "task.quickOpen.showAll": true,
+    "problems.showCurrentInStatus": true,
+    "terminal.explorerKind": "both",
+    "githubPullRequests.autoRepositoryDetection": true,
+    "githubPullRequests.createOnPublishBranch": "always",
+    "githubPullRequests.defaultCreateOption": "createAutoMerge",
+    "githubPullRequests.experimental.notificationsMarkPullRequests": "markAsDone",
+    "githubPullRequests.pullBranch": "always",
+    "gitlens.gitCommands.skipConfirmations": [
+        "fetch:command",
+        "stash-push:command",
+        "push:command",
+        "switch:command"
+    ],
+    "chat.permissions.default": "autopilot",
+    "chat.editing.autoAcceptDelay": 100,
+    "claudeCode.hideOnboarding": true,
+    "chat.persistentProgressVerbosity": "conversation",
+    "chat.promptFilesRecommendations": {},
+    "workbench.browser.newTabPlacement": "window",
+    "workbench.browser.dataStorage": "workspace",
+    "files.autoSave": "afterDelay",
+    "terminal.integrated.stickyScroll.enabled": false,
+    "workbench.browser.autoReloadOnFileChange": false,
+    "workbench.browser.dimOnOverlay": false,
+    "agents.voice.liveTranscript": true,
+    "workbench.externalBrowser": "chrome",
+    "containers.containerClient": "com.microsoft.visualstudio.containers.podman",
+    "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.podmancompose",
+    "chat.tools.terminal.autoApprove": {
+        "git add": true,
+        "git -c core.quotepath=false": true
+    },
+    "workbench.browser.experimentalUserTools.enabled": true
+}

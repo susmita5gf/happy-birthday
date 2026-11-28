@@ -416,18 +416,21 @@ body {
     color: #fff0f7;
     line-height: 1.8;
     margin: 8px 0;
+}
+
+.js .wish-lines p {
     opacity: 0;
     transform: translateY(10px);
     transition: opacity .6s ease, transform .6s ease;
 }
 
-.wish-lines p.is-visible {
+.js .wish-lines p.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .wish-lines p {
+    .js .wish-lines p {
         transition: none;
     }
 }

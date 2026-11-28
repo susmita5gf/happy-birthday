@@ -4,10 +4,16 @@ const music = document.getElementById("birthdayMusic");
 const stars = document.getElementById("stars");
 const wishLines = Array.from(document.querySelectorAll(".wish-lines p"));
 let visibleWishLineCount = 0;
+document.documentElement.classList.add("js");
 
 function revealWishLinesForPlayback() {
     const duration = music.duration;
-    if (!Number.isFinite(duration) || duration <= 0 || wishLines.length === 0) {
+    if (wishLines.length === 0) {
+        return;
+    }
+
+    if (!Number.isFinite(duration) || duration <= 0) {
+        revealAllWishLines();
         return;
     }
 
@@ -18,21 +24,29 @@ function revealWishLinesForPlayback() {
     );
 
     while (visibleWishLineCount < targetCount) {
-        wishLines[visibleWishLineCount].classList.add("is-visible");
-        visibleWishLineCount++;
+        revealNextWishLine();
     }
+}
+
+function revealNextWishLine() {
+    if (visibleWishLineCount >= wishLines.length) {
+        return;
+    }
+
+    wishLines[visibleWishLineCount].classList.add("is-visible");
+    visibleWishLineCount++;
 }
 
 function revealAllWishLines() {
     while (visibleWishLineCount < wishLines.length) {
-        wishLines[visibleWishLineCount].classList.add("is-visible");
-        visibleWishLineCount++;
+        revealNextWishLine();
     }
 }
 
 music.addEventListener("playing", revealWishLinesForPlayback);
 music.addEventListener("timeupdate", revealWishLinesForPlayback);
 music.addEventListener("ended", revealAllWishLines);
+music.addEventListener("error", revealAllWishLines);
 
 for (let i = 0; i < 100; i++) {
     const star = document.createElement("div");
@@ -45,6 +59,7 @@ for (let i = 0; i < 100; i++) {
 
 surpriseBtn.addEventListener("click", function () {
     const playPromise = music.play();
+    revealNextWishLine();
     if (playPromise !== undefined) {
         playPromise.catch(function (error) {
             console.error("Music could not start:", error);
